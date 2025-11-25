@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Quantum Web: A 30-Slide Presentation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the presentation */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text */
+            height: 100vh;
+            overflow: hidden; /* Hide scrollbar */
+        }
+        .slide {
+            min-height: calc(100vh - 80px); /* Account for navigation bar */
+            scroll-snap-align: start;
+            /* Blue/Purple Gradient for a "quantum" feel */
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-radius: 1rem;
+            margin-bottom: 20px;
+        }
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #7c3aed; /* Deep Purple */
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+        }
+        .slide-subtitle {
+            font-size: 1.5rem;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+        .nav-button {
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            background-color: #4f46e5;
+        }
+        .nav-button:hover {
+            background-color: #6366f1;
+            transform: translateY(-2px);
+        }
+        .nav-button:disabled {
+            background-color: #374151;
+            color: #6b7280;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .content-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .content-list li::before {
+            content: '•';
+            color: #a78bfa; /* Light purple bullet */
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-4xl mx-auto py-8">
+
+        <!-- Presentation Slides Container -->
+        <div id="presentation-container" class="relative">
+
+            <!-- Slide 1: Title Slide -->
+            <div class="slide p-12 flex flex-col items-center justify-center text-center" data-slide="1">
+                <h1 class="text-6xl font-extrabold text-white mb-6">The Quantum Web</h1>
+                <p class="text-3xl font-light text-indigo-400">Building the Next Generation of Global Communication</p>
+                <div class="mt-12 text-xl text-gray-400">A 30-Page Deep Dive</div>
+            </div>
+            <!-- Slide 2: What is the Quantum Web? -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="2">
+                <h2 class="slide-title">1. Introduction: What is the Quantum Web?</h2>
+                <p class="text-xl leading-relaxed">The Quantum Web, or Quantum Internet, is a network designed to transmit quantum information, or *qubits*, between distant quantum devices. Unlike the classical internet, which transmits bits (0s and 1s), the Quantum Web leverages quantum phenomena like superposition and entanglement.</p>
+                <ul class="content-list mt-8 text-lg ml-4">
+                    <li>*Goal:* To connect quantum computers and sensors globally.</li>
+                    <li>*Mechanism:* Communication via entangled photons.</li>
+                    <li>*Primary Benefit:* Quantum-secure communication and distributed quantum computation.</li>
+                </ul>
+            </div>
+            <!-- Slide 3: Classical vs. Quantum Internet -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="3">
+                <h2 class="slide-title">2. Classical vs. Quantum: Key Differences</h2>
+                <div class="grid grid-cols-2 gap-8 mt-4">
+                    <div>
+                        <h3 class="text-2xl text-green-400 mb-4">Classical Internet (The Web Today)</h3>
+                        <ul class="content-list text-lg ml-4">
+                            <li>Transmits *Bits* (0 or 1).</li>
+                            <li>Data can be copied and measured without disruption.</li>
+                            <li>Security relies on mathematical complexity (factoring large numbers).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl text-purple-400 mb-4">Quantum Internet (The Future Web)</h3>
+                        <ul class="content-list text-lg ml-4">
+                            <li>Transmits *Qubits* (0, 1, or both simultaneously).</li>
+                            <li>Data cannot be copied and collapses upon measurement (No-Cloning Theorem).</li>
+                            <li>Security relies on the laws of physics (Quantum Key Distribution).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 4: The Core Unit: Qubits -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="4">
+                <h2 class="slide-title">3. The Core Unit: Qubits</h2>
+                <p class="text-xl leading-relaxed mb-6">A quantum bit, or qubit, is the fundamental unit of quantum information. It can exist in a superposition of both $|0\rangle$ and $|1\rangle$ simultaneously, unlike a classical bit.</p>
+                <div class="bg-gray-800 p-6 rounded-xl border border-indigo-500/50">
+                    <h4 class="text-xl text-indigo-300 mb-2">Mathematical Representation</h4>
+                    <p class="font-mono text-lg">$$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$$</p>
+                    <p class="text-sm text-gray-400 mt-2">Where $\alpha$ and $\beta$ are complex probability amplitudes, and $|\alpha|^2 + |\beta|^2 = 1$.</p>
+                </div>
+                <div class="mt-6 text-center text-lg text-gray-300"></div>
+            </div>
+            <!-- Slide 5: Why do we need it? -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="5">
+                <h2 class="slide-title">4. Driving Forces: Why Build a Quantum Web?</h2>
+                <ul class="content-list text-xl ml-4">
+                    <li>*Absolute Security:* Implementing Quantum Key Distribution (QKD) which is provably secure against any future computational attack (including quantum computers).</li>
+                    <li>*Distributed Quantum Computing (DQC):* Connecting small quantum processors to form a single, massive computational resource.</li>
+                    <li>*Enhanced Sensing:* Creating quantum sensor networks with unparalleled precision in astronomy, time synchronization, and metrology.</li>
+                    <li>*Scientific Breakthrough:* Enabling new experiments in fundamental physics over global distances.</li>
+                </ul>
+            </div>
+
+            <!-- Slides 6-10: Quantum Mechanics Basics for Networking -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="6">
+                <h2 class="slide-title">5. Core Concept I: Quantum Superposition</h2>
+                <p class="text-xl leading-relaxed mb-6">Superposition is the ability of a quantum system to exist in multiple states concurrently. In networking, this means the informational carriers (photons) can simultaneously represent all possible classical bits, dramatically increasing potential information density.</p>
+                <p class="text-lg text-gray-400 italic">"The state of a qubit is a combination of all its possible states until measured."</p>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="7">
+                <h2 class="slide-title">6. Core Concept II: Quantum Entanglement</h2>
+                <p class="text-xl leading-relaxed mb-6">Entanglement is the key resource of the Quantum Web. It is a correlation between two or more quantum particles, such that they share the same fate regardless of the distance separating them.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>Measuring the state of one entangled particle instantly determines the state of the other.</li>
+                    <li>This correlation is often called "spooky action at a distance."</li>
+                    <li>Entangled links are the quantum network's equivalent of a secured communication channel.</li>
+                </ul>
+                <div class="mt-6 text-center text-lg text-gray-300"></div>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="8">
+                <h2 class="slide-title">7. Quantum Teleportation (Data Transfer)</h2>
+                <p class="text-xl leading-relaxed mb-6">Quantum teleportation is the process of transferring a quantum state from one location to another using entanglement and classical communication. *Crucially, the physical particle is not moved, only the information.*</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>Requires: An entangled pair (shared between Alice and Bob) and a classical channel.</li>
+                    <li>It's the primary way to move quantum information across long-haul links.</li>
+                    <li>It respects the speed of light, as the classical information transfer is required to complete the process.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="9">
+                <h2 class="slide-title">8. The No-Cloning Theorem</h2>
+                <p class="text-xl leading-relaxed mb-6">A foundational principle: it is impossible to create an identical copy of an arbitrary, unknown quantum state. This theorem is the bedrock of quantum security.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Security Implication:* Any attempt by an eavesdropper (Eve) to measure or copy a qubit in transit will inevitably perturb its state, instantly revealing her presence.</li>
+                    <li>This provides the "eavesdropping alarm" in QKD protocols.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="10">
+                <h2 class="slide-title">9. Quantum Key Distribution (QKD)</h2>
+                <p class="text-xl leading-relaxed mb-6">The first practical application of the Quantum Web concept. QKD uses quantum communication to establish a shared, secret cryptographic key between two parties.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Security:* Provably unhackable, secured by physics, not mathematics.</li>
+                    <li>*Mechanism:* Relies on the No-Cloning Theorem to detect any interception.</li>
+                    <li>*Limitation:* It only distributes the key; the actual message encryption still uses classical one-time pads or symmetric algorithms.</li>
+                </ul>
+            </div>
+
+            <!-- Slides 11-15: Hardware and Infrastructure -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="11">
+                <h2 class="slide-title">10. The Need for Quantum Repeaters</h2>
+                <p class="text-xl leading-relaxed mb-6">The main hurdle in long-distance quantum communication is *photon loss* in optical fiber and the *decoherence* of quantum states. Unlike the classical internet, we cannot use amplifiers or 'in-line' repeaters because of the No-Cloning Theorem.</p>
+                <div class="mt-4 bg-red-900/30 p-4 rounded-lg border border-red-500/50">
+                    <p class="text-lg font-semibold text-red-300">Challenge:</p>
+                    <p>Without repeaters, quantum communication distance is limited to ~100-200 km due to loss.</p>
+                </div>
+                <div class="mt-6 text-center text-lg text-gray-300">[Image of Quantum Repeater Diagram]</div>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="12">
+                <h2 class="slide-title">11. Architecture of a Quantum Repeater</h2>
+                <p class="text-xl leading-relaxed mb-6">A quantum repeater uses *entanglement swapping* and *quantum memory* to extend distance.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Entanglement Swapping:* Creates an entangled link between two remote nodes (Alice and Bob) by performing a measurement on two intermediate entangled pairs.</li>
+                    <li>*Quantum Memory:* Stores the quantum state while the swapping process takes place, allowing for synchronization.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="13">
+                <h2 class="slide-title">12. Critical Component: Quantum Memories</h2>
+                <p class="text-xl leading-relaxed mb-6">Quantum memories are devices that can store a qubit state for a finite period. They are essential for both repeaters and quantum computers.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Materials:* Solid-state systems (e.g., rare-earth ion doped crystals) and atomic gases.</li>
+                    <li>*Challenge:* Maintaining a long coherence time (the time a qubit can hold its state) while being able to interface efficiently with photonic communication channels.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="14">
+                <h2 class="slide-title">13. The Role of Quantum Transducers</h2>
+                <p class="text-xl leading-relaxed mb-6">A transducer is a device that converts information from one physical form to another. In the quantum realm, this is critical for converting stationary qubits (e.g., in a computer) into flying qubits (photons) suitable for transmission.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Example:* Converting microwave-frequency superconducting qubits (used in computation) to optical-frequency photons (used in fiber).</li>
+                    <li>This process is difficult due to the large frequency difference and the need to preserve the quantum state.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="15">
+                <h2 class="slide-title">14. Terrestrial vs. Space-Based Networks</h2>
+                <p class="text-xl leading-relaxed mb-6">To achieve global reach, we must overcome the limits of terrestrial fiber.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Terrestrial:* Utilizes fiber optics, limited by the need for repeaters every ~100km. Great for metropolitan areas (QKD networks exist today).</li>
+                    <li>*Space-Based:* Uses satellite links. Photons travel through the vacuum of space with minimal loss, extending reach across continents. China's Micius satellite is a pioneer in this field.</li>
+                </ul>
+            </div>
+
+            <!-- Slides 16-20: Quantum Protocols & Security -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="16">
+                <h2 class="slide-title">15. QKD Protocol: BB84 (Bennet & Brassard, 1984)</h2>
+                <p class="text-xl leading-relaxed mb-6">The most famous QKD protocol. Alice transmits photons encoded in one of four polarization states, choosing randomly from two bases (rectilinear $\uparrow, \to$ or diagonal $\nwarrow, \nearrow$).</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Process:* Bob measures the photons, randomly choosing the basis.</li>
+                    <li>*Sifting:* Alice and Bob publicly compare the bases they used (not the results). Where bases match, they form the raw key.</li>
+                    <li>*Security Check:* They check a subset of the key; errors indicate eavesdropping.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="17">
+                <h2 class="slide-title">16. QKD Protocol: E91 (Eckert, 1991)</h2>
+                <p class="text-xl leading-relaxed mb-6">An entanglement-based protocol. A source generates entangled pairs, sending one particle to Alice and one to Bob. Keys are derived from the measurements of these shared entangled states.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Advantage:* The security is directly linked to the verification of entanglement, which is a fundamental quantum property.</li>
+                    <li>*Mechanism:* Uses the violation of Bell's inequalities to verify the purity of the shared entanglement.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="18">
+                <h2 class="slide-title">17. Secure Communication: Post-Quantum Cryptography (PQC)</h2>
+                <p class="text-xl leading-relaxed mb-6">PQC refers to classical algorithms designed to resist attacks by future quantum computers (specifically, Shor's and Grover's algorithms).</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*PQC vs. QKD:* PQC is a software solution (new math); QKD is a hardware solution (new physics).</li>
+                    <li>*Coexistence:* They will likely be used together. PQC secures existing infrastructure, while QKD offers long-term, provable security for critical systems.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="19">
+                <h2 class="slide-title">18. Quantum Error Correction (QEC) in Networks</h2>
+                <p class="text-xl leading-relaxed mb-6">Qubits are fragile. Error correction is vital for maintaining the integrity of quantum information over long distances and time.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Challenge:* Due to the No-Cloning Theorem, we cannot simply copy the qubit state to check for errors (redundancy).</li>
+                    <li>*Solution:* QEC protocols encode one logical qubit into several physical qubits, allowing errors to be detected and corrected without measuring or destroying the original information.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="20">
+                <h2 class="slide-title">19. Quantum Routing and Switching</h2>
+                <p class="text-xl leading-relaxed mb-6">How do we direct qubits to their destination? Classical routers only deal with packets containing classical bits. Quantum routers must handle quantum states and entanglement links.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Mechanism:* Relies on pre-established entanglement links (quantum channels) and classical side-channels to coordinate quantum teleportation.</li>
+                    <li>*Complexity:* The network state depends on the successful distribution of entanglement, making routing probabilistic and far more complex than classical IP routing.</li>
+                </ul>
+            </div>
+
+            <!-- Slides 21-25: Applications and Use Cases -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="21">
+                <h2 class="slide-title">20. Application I: Distributed Quantum Computing (DQC)</h2>
+                <p class="text-xl leading-relaxed mb-6">The primary computational driver. Connecting remote quantum processors allows them to work together as a single, more powerful unit.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Advantage:* Overcomes the scalability limits of single quantum computers.</li>
+                    <li>*Use Case:* Executing massive quantum algorithms that exceed the size capacity of any single lab machine.</li>
+                </ul>
+                <div class="mt-6 text-center text-lg text-gray-300">[Image of Distributed Quantum Computing Network]</div>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="22">
+                <h2 class="slide-title">21. Application II: Ultra-Secure Global Communication</h2>
+                <p class="text-xl leading-relaxed mb-6">QKD infrastructure provides the ultimate layer of security for governments, military, and finance. It prevents the decryption of sensitive data, even by future quantum computers.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Zero Trust:* The security is based on physical laws, eliminating trust in mathematical assumptions or algorithm complexity.</li>
+                    <li>*Impact:* Revolutionizes cryptography for long-term data protection.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="23">
+                <h2 class="slide-title">22. Application III: Quantum Sensing Networks</h2>
+                <p class="text-xl leading-relaxed mb-6">Entangled quantum sensors distributed across a region can measure physical quantities (e.g., magnetic fields, time, gravity) with vastly improved precision compared to isolated classical sensors.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Metrology:* Creating the most precise atomic clocks, synchronized across the globe.</li>
+                    <li>*Astronomy:* Entangling telescopes for higher resolution observations.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="24">
+                <h2 class="slide-title">23. Application IV: Enhanced Clock Synchronization</h2>
+                <p class="text-xl leading-relaxed mb-6">Timing is critical in many systems (e.g., GPS, financial trading). Quantum entanglement can be used to synchronize atomic clocks with unprecedented accuracy.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Mechanism:* Distributing entangled photons can effectively transfer timing information faster and more reliably than classical signals.</li>
+                    <li>*Benefit:* Key for next-generation navigation systems and fundamental physics experiments.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="25">
+                <h2 class="slide-title">24. Current Status: Proof-of-Concept Networks</h2>
+                <p class="text-xl leading-relaxed mb-6">The Quantum Web is currently in its 'Internet 0' or 'Entanglement Distribution Stage'.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Metropolitan QKD Networks:* Operational QKD networks exist in cities (e.g., Tokyo, Vienna, Boston).</li>
+                    <li>*National Quantum Networks:* Projects like QuNet in the Netherlands and the US DOE network are building prototype backbones using intermediate nodes.</li>
+                    <li>*Satellite QKD:* Successfully demonstrated by China's Micius satellite over thousands of kilometers.</li>
+                </ul>
+            </div>
+
+            <!-- Slides 26-30: Challenges, Current Status & Future -->
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="26">
+                <h2 class="slide-title">25. Challenge I: Decoherence and Noise</h2>
+                <p class="text-xl leading-relaxed mb-6">Qubits are extremely sensitive to their environment. Even tiny disturbances (vibrations, thermal energy) cause the quantum state to collapse or degrade.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*Mitigation:* Requires extreme isolation, cryogenic temperatures (for some hardware), and sophisticated QEC.</li>
+                    <li>*Impact:* Limits the fidelity (quality) and longevity of entanglement links.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="27">
+                <h2 class="slide-title">26. Challenge II: The Quantum Repeater Bottleneck</h2>
+                <p class="text-xl leading-relaxed mb-6">The successful creation and operation of high-performance quantum repeaters is the single greatest engineering challenge for a truly global Quantum Web.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>Requires *simultaneous* high-fidelity quantum memory and efficient entanglement swapping mechanisms.</li>
+                    <li>Reliable, room-temperature repeaters are a decade-level challenge.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="28">
+                <h2 class="slide-title">27. Roadmap to a Global Quantum Web (Stages)</h2>
+                <ul class="content-list text-xl ml-4">
+                    <li>*Stage 1 (Current):* Trust-Relay QKD Networks. (Secure key distribution over local/metro links).</li>
+                    <li>*Stage 2 (Near-Term):* Networks with Quantum Repeaters (Limited Distance). (First entanglement distribution over continental scale).</li>
+                    <li>*Stage 3 (Mid-Term):* Fully Quantum Networks. (Supports QQC, DQC, and full quantum applications).</li>
+                    <li>*Stage 4 (Long-Term):* The Quantum Internet. (Interconnected global quantum network).</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="29">
+                <h2 class="slide-title">28. The Economic and Geopolitical Impact</h2>
+                <p class="text-xl leading-relaxed mb-6">The Quantum Web is a strategic technology that will redefine global power structures and economic sectors.</p>
+                <ul class="content-list text-lg ml-4">
+                    <li>*National Security:* Control over quantum communication channels is a new military advantage.</li>
+                    <li>*Finance:* Ultra-secure transactional networks.</li>
+                    <li>*Technology:* A new industry built around quantum hardware manufacturing, software, and services.</li>
+                </ul>
+            </div>
+            <div class="slide p-12 flex flex-col justify-center hidden" data-slide="30">
+                <h2 class="slide-title">29. Conclusion: A New Era of Networking</h2>
+                <p class="text-2xl font-semibold text-indigo-300 mb-6">The Quantum Web promises a paradigm shift:</p>
+                <ul class="content-list text-xl ml-4">
+                    <li>Security guaranteed by physics.</li>
+                    <li>Computation distributed and scaled globally.</li>
+                    <li>Sensing capabilities beyond classical limits.</li>
+                </ul>
+                <p class="mt-8 text-xl text-gray-400 italic">"The internet connected information; the quantum internet will connect reality."</p>
+            </div>
+            <!-- Slide 30: Q&A / Thank You -->
+            <div class="slide p-12 flex flex-col items-center justify-center text-center hidden" data-slide="31">
+                <h2 class="text-5xl font-extrabold text-white mb-6">Thank You</h2>
+                <p class="text-2xl font-light text-indigo-400">Questions & Discussion</p>
+                <p class="mt-12 text-xl text-gray-400">Current Slide: <span id="slide-number-end">30</span> / 30</p>
+            </div>
+
+        </div>
+
+        <!-- Navigation Controls -->
+        <div id="navigation" class="fixed bottom-0 left-0 right-0 bg-gray-900/90 backdrop-blur-sm p-4 flex justify-between items-center border-t border-gray-700">
+            <button id="prev-button" class="nav-button px-6 py-3 rounded-full text-white font-semibold disabled:opacity-50" disabled>
+                &larr; Previous
+            </button>
+            <div class="text-lg font-mono text-indigo-400">
+                Slide <span id="current-slide-display">1</span> of <span id="total-slides">31</span>
+            </div>
+            <button id="next-button" class="nav-button px-6 py-3 rounded-full text-white font-semibold">
+                Next &rarr;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const totalSlidesDisplay = document.getElementById('total-slides');
+        const currentSlideDisplay = document.getElementById('current-slide-display');
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+
+        let currentSlideIndex = 0;
+
+        // Set total slides count (30 content slides + 1 final slide)
+        totalSlidesDisplay.textContent = totalSlides;
+
+        function updateSlide() {
+            // Hide all slides
+            slides.forEach((slide, index) => {
+                slide.classList.add('hidden');
+                slide.classList.remove('flex');
+            });
+
+            // Show current slide
+            const currentSlide = slides[currentSlideIndex];
+            currentSlide.classList.remove('hidden');
+            currentSlide.classList.add('flex');
+
+            // Update display
+            const displayedNumber = currentSlideIndex + 1;
+            currentSlideDisplay.textContent = displayedNumber;
+            document.getElementById('slide-number-end').textContent = displayedNumber;
+
+
+            // Update button states
+            prevButton.disabled = currentSlideIndex === 0;
+            nextButton.disabled = currentSlideIndex === totalSlides - 1;
+        }
+
+        function goToNextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                updateSlide();
+            }
+        }
+
+        function goToPrevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                updateSlide();
+            }
+        }
+
+        // Event Listeners
+        nextButton.addEventListener('click', goToNextSlide);
+        prevButton.addEventListener('click', goToPrevSlide);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                goToNextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                goToPrevSlide();
+            }
+        });
+
+        // Initialize the presentation
+        window.onload = updateSlide;
+    </script>
+
+</body>
+</html>
